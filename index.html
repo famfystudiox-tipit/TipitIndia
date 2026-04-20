@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipit India — Tip Instantly. No Cash. No Awkwardness.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron: #FF6B2B;
+      --saffron-light: #FF8C52;
+      --saffron-glow: rgba(255, 107, 43, 0.25);
+      --gold: #F5A623;
+      --teal: #0D9488;
+      --teal-light: #14B8A6;
+      --bg-dark: #0C0B0A;
+      --bg-card: #161412;
+      --bg-card2: #1E1B17;
+      --border: rgba(255,255,255,0.07);
+      --border-warm: rgba(255, 107, 43, 0.2);
+      --text-primary: #F5F0EB;
+      --text-secondary: #A89888;
+      --text-muted: #6B5B4E;
+      --white: #FFFFFF;
+      --green-success: #22C55E;
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(12, 11, 10, 0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--text-secondary); -webkit-text-fill-color: var(--text-secondary); font-weight: 400; font-size: 0.85rem; margin-left: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--saffron); color: white; border: none;
+      padding: 10px 22px; border-radius: 50px; font-size: 0.875rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--saffron-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255, 107, 43, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; right: 0;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 107, 43, 0.1);
+      border: 1px solid var(--border-warm);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--saffron-light);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '🇮🇳'; font-size: 0.85rem; }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--text-secondary);
+      line-height: 1.7; max-width: 480px;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+    .hero-no-list {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.6s ease 0.3s both;
+    }
+    .hero-no {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 50px; padding: 7px 14px;
+      font-size: 0.82rem; color: var(--text-secondary);
+    }
+    .hero-no .x { color: #ef4444; font-weight: 700; margin-right: 2px; }
+    .hero-cta-group {
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+      animation: fadeInUp 0.6s ease 0.4s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--saffron), #e85d20);
+      color: white; border: none; padding: 15px 32px;
+      border-radius: 50px; font-size: 1rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; cursor: pointer;
+      box-shadow: 0 0 40px var(--saffron-glow);
+      transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(255, 107, 43, 0.4); }
+    .btn-secondary {
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid var(--border); padding: 15px 28px;
+      border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+      font-family: 'DM Sans', sans-serif; cursor: pointer;
+      transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--saffron); color: var(--text-primary); }
+    .hero-trust {
+      margin-top: 2rem; display: flex; align-items: center; gap: 0.75rem;
+      animation: fadeInUp 0.6s ease 0.5s both;
+    }
+    .avatars { display: flex; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--bg-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      margin-left: -8px;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar-1 { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+    .avatar-2 { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+    .avatar-3 { background: linear-gradient(135deg, #A770EF, #CF8BF3); }
+    .avatar-4 { background: linear-gradient(135deg, #FFD93D, #FF6B6B); }
+    .avatar-5 { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+    .hero-trust-text { font-size: 0.82rem; color: var(--text-secondary); }
+    .hero-trust-text strong { color: var(--text-primary); }
+
+    /* ─── PHONE MOCKUP ─── */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      animation: fadeInRight 0.8s ease 0.3s both;
+    }
+    .phone-wrap {
+      position: relative;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6));
+    }
+    .phone {
+      width: 260px; height: 520px;
+      background: #111;
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,0.12);
+      overflow: hidden; position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        0 0 0 1px rgba(255,255,255,0.04);
+    }
+    .phone-notch {
+      width: 80px; height: 24px;
+      background: #111; border-radius: 0 0 16px 16px;
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      z-index: 10; border: 2px solid rgba(255,255,255,0.08);
+      border-top: none;
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, #0f0f0f 0%, #141210 100%);
+      display: flex; flex-direction: column;
+      padding: 40px 16px 16px;
+    }
+    .phone-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .phone-logo {
+      font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 800;
+      background: linear-gradient(135deg, #FF6B2B, #F5A623);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .phone-icon { width: 28px; height: 28px; background: var(--bg-card2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+    .phone-location {
+      background: var(--bg-card2); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .phone-location-dot { width: 6px; height: 6px; background: var(--saffron); border-radius: 50%; animation: pulse-dot 2s infinite; }
+    .phone-location-text { font-size: 0.65rem; color: var(--text-secondary); }
+    .phone-location-text strong { color: var(--text-primary); font-size: 0.7rem; display: block; }
+    .phone-section-label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .phone-worker-cards { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow: hidden; }
+    .phone-worker {
+      background: var(--bg-card2); border-radius: 12px; padding: 10px;
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .phone-worker.active {
+      border-color: var(--saffron); background: rgba(255, 107, 43, 0.08);
+    }
+    .phone-worker-avatar {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .wa1 { background: linear-gradient(135deg, #FF6B6B20, #FF6B6B40); }
+    .wa2 { background: linear-gradient(135deg, #4ECDC420, #4ECDC440); }
+    .wa3 { background: linear-gradient(135deg, #A770EF20, #A770EF40); }
+    .phone-worker-info { flex: 1; min-width: 0; }
+    .phone-worker-name { font-size: 0.65rem; font-weight: 600; color: var(--text-primary); }
+    .phone-worker-role { font-size: 0.58rem; color: var(--text-secondary); }
+    .phone-worker-stars { font-size: 0.55rem; color: var(--gold); }
+    .phone-tip-btn {
+      background: var(--saffron); color: white;
+      border: none; border-radius: 8px; padding: 5px 10px;
+      font-size: 0.58rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .phone-tip-btn.done { background: var(--green-success); }
+    .phone-bottom-bar {
+      margin-top: 12px; background: var(--bg-card); border-radius: 12px;
+      padding: 10px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .phone-bottom-bar .amount { font-size: 0.65rem; color: var(--text-secondary); }
+    .phone-bottom-bar .amount strong { font-size: 1rem; color: var(--saffron); font-family: 'Syne', sans-serif; }
+    .phone-send-btn {
+      background: linear-gradient(135deg, var(--saffron), #e85d20);
+      color: white; border: none; border-radius: 8px; padding: 6px 12px;
+      font-size: 0.62rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    /* floating cards */
+    .float-card {
+      position: absolute;
+      background: var(--bg-card2);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 12px 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .float-card-1 {
+      right: -60px; top: 80px;
+      animation: float1 4s ease-in-out infinite;
+    }
+    .float-card-2 {
+      left: -70px; bottom: 120px;
+      animation: float2 5s ease-in-out infinite;
+    }
+    .fc-label { font-size: 0.58rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .fc-value { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--green-success); }
+    .fc-sub { font-size: 0.58rem; color: var(--text-secondary); }
+    .fc-icon { font-size: 1.2rem; margin-bottom: 4px; }
+    .fc-workers { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+
+    /* ─── SECTION SHARED ─── */
+    section { position: relative; z-index: 1; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .section-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--saffron); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 520px; line-height: 1.7; }
+
+    /* ─── WORKERS STRIP ─── */
+    .workers-strip {
+      padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      overflow: hidden; position: relative;
+    }
+    .workers-strip::before, .workers-strip::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+    }
+    .workers-strip::before { left: 0; background: linear-gradient(to right, var(--bg-dark), transparent); }
+    .workers-strip::after { right: 0; background: linear-gradient(to left, var(--bg-dark), transparent); }
+    .workers-scroll {
+      display: flex; gap: 1.5rem; width: max-content;
+      animation: scroll-left 25s linear infinite;
+    }
+    .worker-pill {
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 8px 16px; font-size: 0.82rem; color: var(--text-secondary);
+    }
+    .worker-pill .emoji { font-size: 1rem; }
+
+    /* ─── PROBLEM SECTION ─── */
+    .problem-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 107, 43, 0.03) 50%, transparent 100%);
+    }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+    .problem-quote {
+      position: relative;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--saffron);
+      border-radius: var(--radius);
+    }
+    .problem-quote p { font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); font-style: italic; margin-bottom: 1rem; }
+    .problem-quote cite { font-size: 0.82rem; color: var(--text-muted); font-style: normal; }
+    .problem-quote cite strong { color: var(--text-secondary); }
+    .problem-stat {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.25rem; background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); margin-bottom: 1rem;
+    }
+    .problem-stat-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .problem-stat-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+    .problem-stat-text strong { color: var(--text-primary); display: block; font-size: 1rem; margin-bottom: 2px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section { padding: 100px 0; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 16%; right: 16%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--saffron), transparent);
+      z-index: 0;
+    }
+    .step-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center; position: relative;
+      transition: all 0.3s;
+    }
+    .step-card:hover { border-color: var(--border-warm); transform: translateY(-4px); background: var(--bg-card2); }
+    .step-number {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), #e85d20);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: white; margin: 0 auto 1.25rem;
+      box-shadow: 0 0 30px var(--saffron-glow);
+      position: relative; z-index: 1;
+    }
+    .step-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+    .step-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── VS SECTION ─── */
+    .vs-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(13, 148, 136, 0.03) 50%, transparent 100%);
+    }
+    .vs-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: start; margin-top: 3.5rem; }
+    .vs-label {
+      font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+      text-align: center; margin-bottom: 1.5rem; padding: 10px 20px;
+      border-radius: 50px; display: inline-block;
+    }
+    .vs-label.bad { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .vs-label.good { background: rgba(34, 197, 94, 0.1); color: var(--green-success); border: 1px solid rgba(34, 197, 94, 0.2); }
+    .vs-col { }
+    .vs-col-header { text-align: center; margin-bottom: 1.5rem; }
+    .vs-col-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .vs-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .vs-item:last-child { border-bottom: none; }
+    .vs-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+    .vs-dot.bad { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+    .vs-dot.good { background: rgba(34, 197, 94, 0.15); color: var(--green-success); }
+    .vs-text { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+    .vs-text strong { color: var(--text-primary); display: block; font-size: 0.9rem; }
+    .vs-divider {
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 3.5rem;
+    }
+    .vs-badge {
+      width: 50px; height: 50px; background: var(--bg-card2);
+      border: 1px solid var(--border); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── FEATURES ─── */
+    .features-section { padding: 100px 0; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3.5rem;
+    }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(255, 107, 43, 0.08), transparent);
+      border-radius: 50%; transform: translate(30px, -30px);
+    }
+    .feature-card:hover { border-color: var(--border-warm); transform: translateY(-3px); }
+    .feature-card.featured {
+      background: linear-gradient(135deg, rgba(255, 107, 43, 0.08), rgba(245, 166, 35, 0.05));
+      border-color: var(--border-warm);
+    }
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--bg-card2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .feature-card.featured .feature-icon {
+      background: rgba(255, 107, 43, 0.15);
+      border-color: var(--border-warm);
+    }
+    .feature-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feature-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── SOCIAL PROOF ─── */
+    .proof-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 107, 43, 0.03) 50%, transparent 100%);
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 5rem;
+    }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2rem; text-align: center;
+    }
+    .stat-value {
+      font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.1; margin-bottom: 0.4rem;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--text-secondary); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; transition: all 0.3s;
+    }
+    .testimonial:hover { border-color: var(--border-warm); }
+    .testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .testimonial-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+    }
+    .ta1 { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+    .ta2 { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+    .ta3 { background: linear-gradient(135deg, #FFD93D, #FF6B6B); }
+    .testimonial-name { font-weight: 600; font-size: 0.875rem; }
+    .testimonial-role { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ─── FOUNDER ─── */
+    .founder-section { padding: 100px 0; }
+    .founder-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
+      padding: 3rem 3.5rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center;
+    }
+    .founder-visual {
+      background: linear-gradient(135deg, rgba(255, 107, 43, 0.1), rgba(245, 166, 35, 0.05));
+      border: 1px solid var(--border-warm); border-radius: 20px; padding: 2.5rem;
+      text-align: center;
+    }
+    .founder-emoji { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+    .founder-visual-text { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+    .founder-quote-mark {
+      font-size: 4rem; color: var(--saffron); font-family: Georgia, serif;
+      line-height: 0.7; margin-bottom: 1rem; opacity: 0.5;
+    }
+    .founder-text { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; }
+    .founder-text strong { color: var(--text-primary); }
+    .founder-sig { font-family: 'Syne', sans-serif; font-size: 0.9rem; color: var(--text-muted); }
+    .founder-sig strong { color: var(--saffron); font-size: 1rem; }
+
+    /* ─── BOTTOM CTA ─── */
+    .cta-section {
+      padding: 120px 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(255, 107, 43, 0.1) 0%, transparent 70%);
+    }
+    .cta-inner {
+      text-align: center; position: relative; z-index: 1;
+    }
+    .cta-inner .section-label { display: block; text-align: center; margin-bottom: 1rem; }
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .cta-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cta-sub { font-size: 1rem; color: var(--text-secondary); max-width: 460px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .email-form {
+      display: flex; gap: 10px; max-width: 420px; margin: 0 auto 1.5rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 6px 6px 6px 20px;
+    }
+    .email-form input {
+      flex: 1; background: none; border: none; outline: none;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-primary);
+    }
+    .email-form input::placeholder { color: var(--text-muted); }
+    .email-form button {
+      background: linear-gradient(135deg, var(--saffron), #e85d20);
+      color: white; border: none; border-radius: 50px; padding: 11px 22px;
+      font-size: 0.875rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap;
+    }
+    .cta-options { font-size: 0.8rem; color: var(--text-muted); }
+    .cta-options a { color: var(--saffron); text-decoration: none; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(-10px) rotate(-1deg); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; text-align: center; padding-top: 110px; }
+      .hero-sub, .hero-no-list, .hero-cta-group, .hero-trust { justify-content: center; }
+      .hero-sub { max-width: 100%; }
+      .hero-visual { order: -1; }
+      .float-card-1 { right: -20px; }
+      .float-card-2 { left: -20px; }
+      .problem-grid, .vs-grid, .founder-card { grid-template-columns: 1fr; }
+      .steps-grid, .features-grid, .testimonials-grid, .stats-row { grid-template-columns: 1fr; }
+      .steps-grid::before { display: none; }
+      nav .nav-links { display: none; }
+      .vs-divider { padding-top: 0; }
+      .vs-grid { gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .email-form { flex-direction: column; border-radius: 16px; padding: 10px; }
+      .email-form input { padding: 8px 10px; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .float-card-1, .float-card-2 { display: none; }
+      .founder-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <div class="nav-logo">Tipit<span>India</span></div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#story">Our story</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('waitlist').focus()">Join Early Access</button>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">India's First Tipping Platform — Now in Early Access</div>
+    <h1>
+      India's <em>easiest</em><br/>way to tip the people<br/>who serve you well.
+    </h1>
+    <p class="hero-sub">
+      Your waiter, driver, stylist, or delivery rider gave you their best. Now tip them in seconds — no cash, no phone number, no awkward UPI ID requests.
+    </p>
+    <div class="hero-no-list">
+      <span class="hero-no"><span class="x">✕</span> No cash needed</span>
+      <span class="hero-no"><span class="x">✕</span> No phone number</span>
+      <span class="hero-no"><span class="x">✕</span> No UPI ID required</span>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#cta" class="btn-primary">🚀 Get Early Access</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+    <div class="hero-trust">
+      <div class="avatars">
+        <div class="avatar avatar-1">👨‍🍳</div>
+        <div class="avatar avatar-2">💇</div>
+        <div class="avatar avatar-3">🛵</div>
+        <div class="avatar avatar-4">🎵</div>
+        <div class="avatar avatar-5">🏨</div>
+      </div>
+      <div class="hero-trust-text"><strong>500+ workers</strong> already on the waitlist</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-wrap">
+      <!-- Floating card 1 -->
+      <div class="float-card float-card-1">
+        <div class="fc-icon">💸</div>
+        <div class="fc-label">Tip Sent</div>
+        <div class="fc-value">+₹50</div>
+        <div class="fc-sub">Rajan — Waiter, Taj</div>
+      </div>
+      <!-- Floating card 2 -->
+      <div class="float-card float-card-2">
+        <div class="fc-icon">👥</div>
+        <div class="fc-label">Nearby Workers</div>
+        <div class="fc-workers">12 found</div>
+        <div class="fc-sub">within 50 metres</div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-logo">tipit</div>
+            <div class="phone-icon">🔔</div>
+          </div>
+          <div class="phone-location">
+            <div class="phone-location-dot"></div>
+            <div class="phone-location-text">
+              <strong>Bengaluru, Koramangala</strong>
+              Tap to tip workers nearby
+            </div>
+          </div>
+          <div class="phone-section-label">Nearby Staff</div>
+          <div class="phone-worker-cards">
+            <div class="phone-worker active">
+              <div class="phone-worker-avatar wa1">👨‍🍳</div>
+              <div class="phone-worker-info">
+                <div class="phone-worker-name">Rajan Kumar</div>
+                <div class="phone-worker-role">Waiter · The Biryani House</div>
+                <div class="phone-worker-stars">★★★★★</div>
+              </div>
+              <button class="phone-tip-btn">Tip ₹</button>
+            </div>
+            <div class="phone-worker">
+              <div class="phone-worker-avatar wa2">💇</div>
+              <div class="phone-worker-info">
+                <div class="phone-worker-name">Priya S.</div>
+                <div class="phone-worker-role">Stylist · Naturals Salon</div>
+                <div class="phone-worker-stars">★★★★☆</div>
+              </div>
+              <button class="phone-tip-btn">Tip ₹</button>
+            </div>
+            <div class="phone-worker">
+              <div class="phone-worker-avatar wa3">🏨</div>
+              <div class="phone-worker-info">
+                <div class="phone-worker-name">Ankit D.</div>
+                <div class="phone-worker-role">Concierge · Hotel Stay</div>
+                <div class="phone-worker-stars">★★★★★</div>
+              </div>
+              <button class="phone-tip-btn done">Tipped ✓</button>
+            </div>
+          </div>
+          <div class="phone-bottom-bar">
+            <div class="amount">Send Tip<strong>₹50</strong></div>
+            <button class="phone-send-btn">Send via UPI →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORKERS STRIP ─── -->
+<div class="workers-strip">
+  <div class="workers-scroll">
+    <div class="worker-pill"><span class="emoji">👨‍🍳</span> Restaurant Staff</div>
+    <div class="worker-pill"><span class="emoji">💇</span> Salon Workers</div>
+    <div class="worker-pill"><span class="emoji">🛵</span> Delivery Riders</div>
+    <div class="worker-pill"><span class="emoji">🚗</span> Drivers</div>
+    <div class="worker-pill"><span class="emoji">🏨</span> Hotel Staff</div>
+    <div class="worker-pill"><span class="emoji">🎵</span> Musicians</div>
+    <div class="worker-pill"><span class="emoji">🎪</span> Event Workers</div>
+    <div class="worker-pill"><span class="emoji">☕</span> Café Staff</div>
+    <div class="worker-pill"><span class="emoji">🧹</span> Housekeeping</div>
+    <div class="worker-pill"><span class="emoji">🏋️</span> Gym Trainers</div>
+    <!-- duplicate for seamless loop -->
+    <div class="worker-pill"><span class="emoji">👨‍🍳</span> Restaurant Staff</div>
+    <div class="worker-pill"><span class="emoji">💇</span> Salon Workers</div>
+    <div class="worker-pill"><span class="emoji">🛵</span> Delivery Riders</div>
+    <div class="worker-pill"><span class="emoji">🚗</span> Drivers</div>
+    <div class="worker-pill"><span class="emoji">🏨</span> Hotel Staff</div>
+    <div class="worker-pill"><span class="emoji">🎵</span> Musicians</div>
+    <div class="worker-pill"><span class="emoji">🎪</span> Event Workers</div>
+    <div class="worker-pill"><span class="emoji">☕</span> Café Staff</div>
+    <div class="worker-pill"><span class="emoji">🧹</span> Housekeeping</div>
+    <div class="worker-pill"><span class="emoji">🏋️</span> Gym Trainers</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ PROBLEM SECTION ═══════════════════════ -->
+<section class="problem-section" id="problem">
+  <div class="container">
+    <span class="section-label">The Real Problem</span>
+    <h2 class="section-title">Millions of tips lost<br/>every single day.</h2>
+    <p class="section-subtitle">People want to tip. Workers deserve tips. But the system gets in the way — and it costs hardworking Indians real money.</p>
+
+    <div class="problem-grid">
+      <div>
+        <div class="problem-stat">
+          <div class="problem-stat-icon">💸</div>
+          <div class="problem-stat-text">
+            <strong>India's cashless shift is real — but workers pay the price.</strong>
+            Digital payments have made carrying cash optional. But tipping still runs on cash. So workers who once earned ₹200–₹500 in tips a day are now earning almost nothing.
+          </div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-icon">😬</div>
+          <div class="problem-stat-text">
+            <strong>Asking for a UPI ID is awkward — for everyone.</strong>
+            Customers don't want to ask. Workers don't want to put themselves in that position. The moment passes. The tip doesn't happen.
+          </div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-icon">🏦</div>
+          <div class="problem-stat-text">
+            <strong>QR codes at restaurants belong to the owner — not the staff.</strong>
+            Even when customers scan and pay, that tip goes to the business. The waiter who served you never sees it.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="problem-quote">
+          <p>"I used to get ₹300–₹400 extra every day from tips. Now that everyone pays by card, most days it's nothing. I want to work hard, but the system doesn't make it easy for customers to appreciate us."</p>
+          <cite>— <strong>Rajan K.</strong>, Head Waiter, Bengaluru (5 years experience)</cite>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <div class="problem-quote">
+            <p>"I did my best with a difficult haircut and the customer even said 'I'd love to tip you but I have no cash.' She looked genuinely sorry. We both left feeling bad."</p>
+            <cite>— <strong>Priya S.</strong>, Salon Stylist, Mumbai</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+<section class="how-section" id="how">
+  <div class="container">
+    <span class="section-label">How Tipit Works</span>
+    <h2 class="section-title">Tip in 10 seconds.<br/>No friction. Ever.</h2>
+    <p class="section-subtitle">Three simple steps. That's it. No new app to install. No account needed to give a tip.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <span class="step-emoji">📍</span>
+        <div class="step-title">Find Nearby Workers</div>
+        <p class="step-desc">Open Tipit and see verified service workers near you — at your restaurant, salon, hotel, or event. Each worker has their own profile.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <span class="step-emoji">👆</span>
+        <div class="step-title">Tap to Choose & Tip</div>
+        <p class="step-desc">Select the person who served you, pick a tip amount, and send it in one tap. You can add a personal note too — it means a lot.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <span class="step-emoji">⚡</span>
+        <div class="step-title">Worker Gets Money Instantly</div>
+        <p class="step-desc">The tip lands directly in the worker's UPI account — not the business's. Instant. Personal. Theirs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ VS SECTION ═══════════════════════ -->
+<section class="vs-section" id="vs">
+  <div class="container">
+    <span class="section-label">Why Not Just Use QR Codes?</span>
+    <h2 class="section-title">QR tipping is broken.<br/>We built something better.</h2>
+    <p class="section-subtitle">Yes, Google Pay works for payments. But tipping a person is not the same as paying a bill. Tipit is purpose-built for the moment of gratitude.</p>
+
+    <div class="vs-grid">
+      <div class="vs-col">
+        <div class="vs-col-header">
+          <div class="vs-col-title">🙁 Generic QR / UPI Tipping</div>
+          <span class="vs-label bad">The Awkward Way</span>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot bad">✕</div>
+          <div class="vs-text"><strong>You have to ask for a QR code</strong>Starts the tip with an uncomfortable interaction. Most people don't bother.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot bad">✕</div>
+          <div class="vs-text"><strong>The QR belongs to the restaurant, not the staff</strong>Workers never see what customers intended for them personally.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot bad">✕</div>
+          <div class="vs-text"><strong>Workers must share their personal phone number</strong>Privacy risk. Many workers are uncomfortable sharing this with strangers.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot bad">✕</div>
+          <div class="vs-text"><strong>No worker profile, no record, no way to say thanks</strong>Just a transaction. The human connection is completely lost.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot bad">✕</div>
+          <div class="vs-text"><strong>No team splitting, no dashboards, no business tools</strong>Every business has to figure it out on their own.</div>
+        </div>
+      </div>
+
+      <div class="vs-divider">
+        <div class="vs-badge">VS</div>
+      </div>
+
+      <div class="vs-col">
+        <div class="vs-col-header">
+          <div class="vs-col-title">😊 Tipit India</div>
+          <span class="vs-label good">Built for Tipping</span>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot good">✓</div>
+          <div class="vs-text"><strong>Discover workers nearby — no asking needed</strong>Open the app and workers appear. No conversation required to start the process.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot good">✓</div>
+          <div class="vs-text"><strong>Tips go directly to the individual worker</strong>Not pooled, not held by the business. Straight to Rajan's UPI in seconds.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot good">✓</div>
+          <div class="vs-text"><strong>No personal contact details ever shared</strong>Workers have a safe, private Tipit profile. Their number stays protected.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot good">✓</div>
+          <div class="vs-text"><strong>Personal profiles with ratings and thank-you notes</strong>Workers build a reputation. Customers can say thanks. It feels human.</div>
+        </div>
+        <div class="vs-item">
+          <div class="vs-dot good">✓</div>
+          <div class="vs-text"><strong>Team splitting, business dashboards & instant withdrawals</strong>Complete infrastructure for restaurants, salons, and hotels to manage tips fairly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ FEATURES ═══════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <span class="section-label">Built for India's Service Economy</span>
+    <h2 class="section-title">Every feature designed<br/>for the tipping moment.</h2>
+    <p class="section-subtitle">Not a payment app that also does tips. A tipping platform, designed from day one for India's service workers.</p>
+
+    <div class="features-grid">
+      <div class="feature-card featured">
+        <div class="feature-icon">📍</div>
+        <div class="feature-title">Nearby Worker Discovery</div>
+        <p class="feature-desc">Location-aware profiles let customers find the exact person who served them — even in busy restaurants and large hotels.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👆</div>
+        <div class="feature-title">One-Tap Tipping</div>
+        <p class="feature-desc">Select an amount, tap send. The whole flow takes under 10 seconds. Designed to happen in the moment, before it feels awkward.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">No Phone Number Sharing</div>
+        <p class="feature-desc">Workers keep their personal details private. Customers tip via the app. Nobody needs to exchange contact information.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪪</div>
+        <div class="feature-title">Personal Worker Profiles</div>
+        <p class="feature-desc">Each worker gets a verified profile with their photo, role, workplace, and ratings — like a digital identity built for the service sector.</p>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">UPI Integration & Instant Withdrawals</div>
+        <p class="feature-desc">Built on India's UPI infrastructure. Tips land in the worker's bank account instantly — available to withdraw any time, no hold period.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏢</div>
+        <div class="feature-title">Business Dashboards</div>
+        <p class="feature-desc">Restaurants and salons get a full dashboard to manage staff profiles, track tipping, and ensure transparent distribution across the team.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">➗</div>
+        <div class="feature-title">Team Tip Splitting</div>
+        <p class="feature-desc">If a customer wants to tip the whole table team — kitchen, waiter, manager — Tipit splits it automatically based on set rules.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">Ratings & Thank-You Notes</div>
+        <p class="feature-desc">Customers can leave a star rating and a personal message with every tip. Workers build a public reputation that helps them grow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Worker Earnings Dashboard</div>
+        <p class="feature-desc">Every worker sees their full tip history, total earnings, and monthly trends. Finally — transparency about what they truly earn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ SOCIAL PROOF ═══════════════════════ -->
+<section class="proof-section" id="proof">
+  <div class="container">
+    <span class="section-label">Early Traction</span>
+    <h2 class="section-title">Real people. Real interest.<br/>Real need.</h2>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">500+</div>
+        <div class="stat-label">Service workers on the waitlist</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">20+</div>
+        <div class="stat-label">Restaurants & salons exploring partnerships</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Cities with active early interest</div>
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I receive more tips now because customers can actually pay me instantly. Before, I'd watch them check their wallets and give up. Tipit changed that completely."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar ta1">👨‍🍳</div>
+          <div>
+            <div class="testimonial-name">Rajan Kumar</div>
+            <div class="testimonial-role">Head Waiter, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a salon owner, I was worried about how to distribute tips fairly. Tipit's dashboard lets me see everything clearly. My staff loves it. Customer satisfaction went up too."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar ta2">💇</div>
+          <div>
+            <div class="testimonial-name">Meera Nair</div>
+            <div class="testimonial-role">Salon Owner, Kochi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I played at a wedding last month and three guests tipped me through Tipit. I didn't have to awkwardly ask anyone. The money came straight to my UPI. Incredible."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar ta3">🎵</div>
+          <div>
+            <div class="testimonial-name">Deepak Verma</div>
+            <div class="testimonial-role">Musician, Delhi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ FOUNDER SECTION ═══════════════════════ -->
+<section class="founder-section" id="story">
+  <div class="container">
+    <div class="founder-card">
+      <div class="founder-visual">
+        <span class="founder-emoji">🇮🇳</span>
+        <p class="founder-visual-text">
+          <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem;">India's service economy employs 300+ million people.</strong>
+          Millions of them depend on tips and gratuities as a meaningful part of their income. The shift to digital payments should have helped them. Instead, it quietly took something away.
+        </p>
+      </div>
+      <div class="founder-content">
+        <div class="founder-quote-mark">"</div>
+        <p class="founder-text">
+          Tipit India was born from a simple observation: <strong>people want to tip, and workers deserve tips — but the infrastructure doesn't exist.</strong>
+        </p>
+        <p class="founder-text">
+          We watched waiters miss out on gratitude because the table paid by card. We saw a delivery rider carry orders through the rain and get nothing extra because the customer had no change. We saw musicians play their hearts out while guests quietly wished they had some way to contribute.
+        </p>
+        <p class="founder-text">
+          <strong>The problem isn't generosity. It's infrastructure.</strong> Tipit India is that infrastructure — built specifically for India, for UPI, and for the millions of workers who make our daily lives better.
+        </p>
+        <p class="founder-sig">— <strong>The Tipit India Team</strong>, building from India 🇮🇳</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════ BOTTOM CTA ═══════════════════════ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="section-label">Join the Movement</span>
+      <h2 class="cta-title">
+        Be among the first to<br/><em>transform how India tips.</em>
+      </h2>
+      <p class="cta-sub">
+        Whether you're a service worker who deserves more tips, a business owner who wants to reward staff fairly, or a customer who wants to pay it forward — Tipit India is for you.
+      </p>
+      <div class="email-form">
+        <input type="email" id="waitlist" placeholder="Enter your email address" />
+        <button onclick="handleSignup()">Join Waitlist →</button>
+      </div>
+      <p class="cta-options">Are you a worker or a business? <a href="mailto:hello@tipit.in">Write to us directly →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="footer-logo">Tipit India</div>
+  <div class="footer-copy">© 2025 Tipit India. Built with ❤️ for India's service workers.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // ─── Waitlist form handler ───
+  function handleSignup() {
+    const input = document.getElementById('waitlist');
+    const val = input.value.trim();
+    if (!val || !val.includes('@')) {
+      input.style.color = '#ef4444';
+      input.placeholder = 'Please enter a valid email';
+      setTimeout(() => { input.style.color = ''; input.placeholder = 'Enter your email address'; }, 2000);
+      return;
+    }
+    const btn = input.nextElementSibling;
+    btn.textContent = '✓ You\'re on the list!';
+    btn.style.background = 'var(--green-success)';
+    input.value = '';
+    input.placeholder = 'Welcome aboard! 🎉';
+  }
+
+  // ─── Scroll-based reveal ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .feature-card, .testimonial, .stat-card, .problem-stat, .vs-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // ─── Phone mockup animation ───
+  const tipBtns = document.querySelectorAll('.phone-tip-btn:not(.done)');
+  let idx = 0;
+  setInterval(() => {
+    if (tipBtns.length === 0) return;
+    const btn = tipBtns[idx % tipBtns.length];
+    btn.textContent = 'Sending…';
+    btn.style.background = '#F5A623';
+    setTimeout(() => {
+      btn.textContent = 'Tipped ✓';
+      btn.classList.add('done');
+      btn.style.background = '';
+      setTimeout(() => {
+        btn.textContent = 'Tip ₹';
+        btn.classList.remove('done');
+      }, 2500);
+    }, 900);
+    idx++;
+  }, 3500);
+
+  // ─── Animated counters ───
+  function animateCount(el, target, suffix) {
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = count + suffix;
+      if (count >= target) clearInterval(timer);
+    }, 25);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const vals = [['500', '+'], ['20', '+'], ['6', '']];
+        e.target.querySelectorAll('.stat-value').forEach((el, i) => {
+          animateCount(el, parseInt(vals[i][0]), vals[i][1]);
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsRow = document.querySelector('.stats-row');
+  if (statsRow) statsObserver.observe(statsRow);
+</script>
+
+</body>
+</html>
